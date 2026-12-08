@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legends of Strife</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚔️ Legends of Strife</h1>
+    <nav>
+      <button data-aba="personagens" class="ativa">Personagens</button>
+      <button data-aba="batalha">Batalha</button>
+    </nav>
+  </header>
+  <div id="aviso" role="alert" hidden></div>
+  <main>
+    <section id="aba-personagens">
+      <form id="form-cadastro">
+        <h2>Novo personagem</h2>
+        <label>Classe <select id="cad-tipo"></select></label>
+        <label>ID <input id="cad-id" placeholder="ex.: guerreiro1" maxlength="20"></label>
+        <label>Nome <input id="cad-nome" placeholder="ex.: Aragorn" maxlength="20"></label>
+        <button type="submit">Cadastrar</button>
+        <div class="cadastro-info">
+          <img id="cad-imagem" class="retrato-grande" alt="Retrato da classe">
+          <p id="cad-descricao" class="dica"></p>
+        </div>
+      </form>
+      <h2>Elenco</h2>
+      <div id="lista" class="cartas"></div>
+      <h2>Ranking</h2>
+      <ol id="ranking"></ol>
+    </section>
+    <section id="aba-batalha" hidden>
+      <form id="form-batalha">
+        <h2>Montar batalha</h2>
+        <label>Modo <select id="bat-modo"></select></label>
+        <label>Cenário <select id="bat-cenario"></select></label>
+        <p id="bat-cenario-desc" class="dica"></p>
+        <div class="times">
+          <fieldset><legend>Aliados (você controla)</legend><div id="bat-aliados"></div></fieldset>
+          <fieldset id="bloco-inimigos"><legend>Inimigos (computador)</legend><div id="bat-inimigos"></div></fieldset>
+        </div>
+        <button type="submit">Iniciar batalha</button>
+      </form>
+      <div id="palco" hidden>
+        <aside id="perfil" hidden>
+          <img id="perfil-img" alt="Retrato de quem joga agora">
+          <p id="perfil-nome"></p>
+          <small id="perfil-tipo"></small>
+        </aside>
+        <div id="info-batalha"></div>
+        <div class="campo">
+          <div><h3>Aliados</h3><div id="campo-aliados" class="cartas"></div></div>
+          <div><h3 id="titulo-inimigos">Inimigos</h3><div id="campo-inimigos" class="cartas"></div></div>
+        </div>
+        <div id="painel-acao">
+          <p id="vez"></p>
+          <div class="acoes">
+            <button id="btn-atacar">Atacar</button>
+            <button id="btn-defender">Defender</button>
+            <button id="btn-auto" class="secundario">Simular o resto</button>
+          </div>
+          <div id="bloco-habilidade" hidden>
+            <label>Habilidade <select id="sel-habilidade"></select></label>
+            <p id="desc-habilidade" class="dica"></p>
+            <div id="opcoes-habilidade"></div>
+            <button id="btn-habilidade">Usar habilidade</button>
+          </div>
+          <p class="dica">Clique em um card para escolher o alvo (inimigo para atacar; aliado para curar).</p>
+        </div>
+        <h3>Diário</h3>
+        <ul id="diario"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

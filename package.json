@@ -1,0 +1,15 @@
+{
+  "name": "legends-of-strife",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Legends of Strife - POO em TypeScript com interface web (HTML e CSS)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/bundle.js",
+    "test": "tsc && node .build/testes/executar.js",
+    "start": "npm run build && npx --yes http-server docs -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
